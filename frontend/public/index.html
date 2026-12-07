@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Form</title>
+</head>
+<body>
+  <h2>Contact Form</h2>
+
+  <input id="name" placeholder="Name"><br><br>
+  <textarea id="message" placeholder="Message"></textarea><br><br>
+  <button onclick="sendForm()">Send</button>
+
+  <p id="result"></p>
+
+  <script>
+    async function sendForm() {
+      const name = document.getElementById("name").value;
+      const message = document.getElementById("message").value;
+
+      const response = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, message: message }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        document.getElementById("result").innerText = data.reply;
+      } else {
+        document.getElementById("result").innerText = data.error;
+      }
+    }
+  </script>
+</body>
+</html>
